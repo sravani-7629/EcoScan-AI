@@ -1,0 +1,40 @@
+{
+  "database": "ecoscan_ai",
+  "collections": {
+    "scans": {
+      "indexes": [
+        { "key": { "created_at": -1 } },
+        { "key": { "waste_category": 1 } },
+        { "key": { "user_id": 1 } }
+      ],
+      "sample_document": {
+        "id": "uuid-v4",
+        "user_id": null,
+        "image_url": "https://res.cloudinary.com/.../scan.jpg",
+        "original_filename": "bottle.jpg",
+        "detected_material": "Water Bottle",
+        "waste_category": "Plastic Waste",
+        "confidence": 87.4,
+        "identified": true,
+        "recyclable": "Yes – Check Resin Code",
+        "bin_name": "Blue Plastic Bin",
+        "bin_color": "Blue",
+        "recycling_info": "Most PET (#1) and HDPE (#2) containers are widely recyclable.",
+        "disposal_instructions": ["Empty and rinse the container.", "Crush to save space.", "Place in Blue Plastic Bin."],
+        "model_name": "MobileNetV3-Large (ImageNet)",
+        "scan_ms": 142,
+        "created_at": "2026-12-27T15:00:00+00:00"
+      }
+    },
+    "users": {
+      "indexes": [
+        { "key": { "email": 1 }, "unique": true }
+      ]
+    },
+    "contact_messages": {
+      "indexes": [
+        { "key": { "created_at": -1 } }
+      ]
+    }
+  }
+}

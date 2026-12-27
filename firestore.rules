@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Backend service account has full admin access.
+    // Restrict direct client reads/writes in production.
+    match /scans/{scanId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    match /contact_messages/{msgId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null && request.auth.token.admin == true;
+    }
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
